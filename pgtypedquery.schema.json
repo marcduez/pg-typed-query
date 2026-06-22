@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://typedpg.dev/schema.json",
+  "title": "@marcduez/pg-typed-query configuration",
+  "description": "Configuration for @marcduez/pg-typed-query, a PostgreSQL query type generator for TypeScript.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URL to this JSON Schema."
+    },
+    "db": {
+      "type": "object",
+      "description": "Optional connection configuration used to connect to the database.",
+      "additionalProperties": false,
+      "properties": {
+        "user": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "database": {
+          "type": "string"
+        },
+        "connectionString": {
+          "type": "string"
+        }
+      }
+    },
+    "rootDir": {
+      "type": "string",
+      "description": "Root directory to scan for source files containing SQL template strings."
+    },
+    "fileTransforms": {
+      "type": "array",
+      "description": "Rules for matching source files and determining generated output paths.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "include": {
+            "type": "string",
+            "description": "Glob pattern for source files to process, relative to rootDir."
+          },
+          "exclude": {
+            "type": "array",
+            "description": "Glob patterns for files to skip, relative to rootDir.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "template": {
+            "type": "string",
+            "description": "Output path template. Available placeholders: {{root}}, {{dir}}, {{name}}, {{ext}}."
+          }
+        }
+      }
+    },
+    "prependContent": {
+      "type": "string",
+      "description": "Content to prepend to the generated files."
+    },
+    "typeMappings": {
+      "type": "object",
+      "description": "Overrides for PostgreSQL type names or OIDs mapped to TypeScript types. Examples: path/to/file.js#type or @some/package#path/to/type",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

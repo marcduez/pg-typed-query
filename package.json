@@ -1,0 +1,39 @@
+{
+  "name": "@marcduez/pg-typed-query",
+  "packageManager": "yarn@4.9.2",
+  "type": "module",
+  "version": "1.0.0",
+  "main": "cli.js",
+  "dependencies": {
+    "pg": "^8.22.0",
+    "pg-protocol": "^1.15.0",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@prettier/plugin-oxc": "^0.1.4",
+    "@types/node": "^26.0.0",
+    "@types/pg": "^8",
+    "@vitest/eslint-plugin": "^1.6.20",
+    "eslint": "^10.5.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import": "^2.32.0",
+    "jiti": "^2.7.0",
+    "prettier": "^3.8.4",
+    "typescript-eslint": "^8.62.0",
+    "vitest": "^4.1.9"
+  },
+  "scripts": {
+    "build:cjs": "tsc -p tsconfig.cjs.json && echo '{\"type\": \"commonjs\"}' > dist/cjs/package.json",
+    "build:esm": "tsc -p tsconfig.esm.json && echo '{\"type\": \"module\"}' > dist/esm/package.json",
+    "build": "rm -rf dist && yarn build:cjs && yarn build:esm && cp package.json dist && cp README.md dist && cp LICENSE dist",
+    "compile": "tsc",
+    "dev": "node --env-file ./.env ./src/cli.ts",
+    "eslint": "eslint",
+    "lint": "yarn compile && yarn prettier:check && yarn eslint",
+    "prettier:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "bin": "./cjs/cli.js"
+}

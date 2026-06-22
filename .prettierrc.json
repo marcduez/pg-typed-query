@@ -1,0 +1,7 @@
+{
+  "arrowParens": "avoid",
+  "importOrder": ["<TYPES>", "<THIRD_PARTY_MODULES>", "^[.]"],
+  "importOrderTypeScriptVersion": "6.0.3",
+  "plugins": ["@prettier/plugin-oxc", "@ianvs/prettier-plugin-sort-imports"],
+  "semi": false
+}
